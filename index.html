@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lời từng nhân vật Kinh Thánh</title>
+<meta name="description" content="Chọn một nhân vật trong Kinh Thánh để đọc mọi lời người đó nói, xếp theo sách, chương, câu, bản dịch 1925. Lời nói được in đậm.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5b1015">
+<link rel="preload" href="fonts/source-serif-4-vietnamese-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<nav id="nav" aria-label="Danh sách nhân vật">
+  <header>
+    <p class="brand">Lời từng nhân vật trong Kinh Thánh</p>
+    <input id="tim-ten" type="search" placeholder="Tìm nhân vật" aria-label="Tìm nhân vật" autocomplete="off">
+  </header>
+  <div id="danh-sach"><p>Đang tải danh sách…</p></div>
+</nav>
+<main>
+  <div class="top">
+    <a id="ve" href="#">Danh sách nhân vật</a>
+    <button id="mo-chu" type="button" aria-expanded="false" aria-controls="chu">Cỡ chữ và kiểu chữ</button>
+  </div>
+  <div id="chu" hidden>
+    <fieldset id="co">
+      <legend>Cỡ chữ</legend>
+      <button id="nho" type="button" aria-label="Chữ nhỏ hơn">A−</button>
+      <output id="co-so"></output>
+      <button id="lon" type="button" aria-label="Chữ lớn hơn">A+</button>
+    </fieldset>
+    <fieldset id="kieu">
+      <legend>Kiểu chữ</legend>
+      <button id="co-chan" type="button" data-kieu="serif">Có chân</button>
+      <button id="khong-chan" type="button" data-kieu="sans">Không chân</button>
+    </fieldset>
+  </div>
+  <h1 id="ten"></h1>
+  <p class="note" id="tom-tat"></p>
+  <div class="bar">
+    <input id="tim-loi" type="search" placeholder="Tìm chữ trong lời của người này" aria-label="Tìm chữ trong lời của người này" autocomplete="off">
+    <button id="chep" type="button">Sao chép phần đang xem</button>
+  </div>
+  <div id="sach"></div>
+  <button id="tron" type="button" aria-pressed="false" hidden>Hiện trọn chương</button>
+  <p class="note" id="trang-thai" role="status"></p>
+  <div id="ket-qua"></div>
+  <button id="them" type="button" hidden>Xem thêm</button>
+  <details>
+    <summary>Cách hiểu danh sách này</summary>
+    <p><strong>Chữ in đậm</strong> là lời của người đang xem. Chữ thường là lời kể hoặc lời của người khác, chỉ giữ lại khi nằm chung câu với lời nói. Câu nào chỉ có lời kể thì được bỏ.</p>
+    <p>Bản 1925 không dùng dấu ngoặc kép, nên chỗ bắt đầu và kết thúc lời nói được máy tính ra, bằng cách đối chiếu nguyên văn Hê-bơ-rơ và Hy-lạp với dấu ngoặc của các bản dịch khác. Các câu khó đã được soát lại, nhưng vẫn có thể còn chỗ lệch.</p>
+    <p><b>Có thể</b>: nhiều bản dịch hoặc người nghiên cứu hiểu câu này là lời kể hay lời của người khác. <b>Trích lại</b>: lời của người này được nơi khác trong Kinh Thánh nhắc lại. <b>Cùng nói</b>: câu được gán chung cho nhiều người.</p>
+    <p>"Sách, thơ và thi-thiên" là các chương mang tên hoặc truyền thống gán cho người đó. Trong sách tiên tri, E-xơ-ra, Nê-hê-mi và Khải-huyền, trang chỉ hiện các câu có lời nói và in đậm lời của mọi người nói; bấm "Hiện trọn chương" để đọc cả lời kể. Thi-thiên, Châm-ngôn và các thơ hiện trọn, không in đậm.</p>
+    <p>Danh sách gồm người có tên và nhiều người không tên được nhắc riêng. Chưa gồm lời của đám đông và các nhóm như môn đồ, người Pha-ri-si, dân Y-sơ-ra-ên; cũng không gồm lời gián tiếp, lời giả định, và những câu Tân Ước trích Cựu Ước mà không nêu người nói.</p>
+    <p>Bản trên trang nguồn không có các câu sau trong phần chính văn: Ma-thi-ơ 17:21, 18:11, 23:14; Mác 7:16, 9:44, 9:46, 11:26, 15:28; Lu-ca 17:36, 23:17; Công-vụ 8:37, 15:34, 24:7, 28:29. Số câu theo bản 1925.</p>
+    <p>Đa-vít cũng được ghi cho Thi-thiên 2 và 95, vì Tân Ước nhắc tên người khi trích hai thi-thiên này (Công-vụ 4:25, Hê-bơ-rơ 4:7).</p>
+    <p>Lời Kinh Thánh: <a href="https://kinhthanh.httlvn.org/?v=VI1934">Kinh Thánh Tiếng Việt 1925</a>. Ai nói câu nào: dữ liệu <a href="https://github.com/sillsdev/Glyssen">Glyssen</a>, © SIL và Faith Comes By Hearing, giấy phép MIT. Vị trí dấu ngoặc: <a href="https://github.com/Clear-Bible/speaker-quotations">MACULA Speaker Quotations</a>, © 2023 Clear Bible, Inc., giấy phép <a href="https://creativecommons.org/licenses/by/4.0/deed.vi">CC BY 4.0</a>, có xử lý lại để khớp bản 1925.</p>
+  </details>
+  <noscript><p>Trang này cần JavaScript để hiện lời Kinh Thánh.</p></noscript>
+</main>
+</body>
+</html>
