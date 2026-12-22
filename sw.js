@@ -1,6 +1,6 @@
 // Tệp này do tools/tao-sw.py tạo ra, đừng sửa tay.
 const PREFIX = "loi-kinh-thanh-";
-const CACHE = PREFIX + "7a25882c618e";
+const CACHE = PREFIX + "4efb6e26d29b";
 const FILES = [
   "./",
   "manifest.webmanifest",
@@ -101,5 +101,11 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(event.request.url);
   if (event.request.method !== "GET" || url.origin !== location.origin) return;
   const key = event.request.mode === "navigate" ? "./" : event.request;
-  event.respondWith(caches.open(CACHE).then((c) => c.match(key, { ignoreSearch: true })).then((hit) => hit || fetch(event.request)));
+  event.respondWith(caches.open(CACHE).then(async (cache) => {
+    const hit = await cache.match(key, { ignoreSearch: true });
+    if (hit) return hit;
+    const response = await fetch(event.request);
+    if (response.ok && url.pathname.includes("/data/ban-dich/")) event.waitUntil(cache.put(event.request, response.clone()));
+    return response;
+  }));
 });
