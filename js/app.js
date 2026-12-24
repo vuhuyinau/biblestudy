@@ -379,6 +379,38 @@ async function copy() {
   setTimeout(() => { $("chep").textContent = "Sao chép"; }, 2000);
 }
 
+/* ---------- Bảng chọn ---------- */
+
+// iOS 16 và các trình duyệt cũ chưa có popover: tự mở và đóng bằng lớp "mo".
+const hasPopover = "popover" in HTMLElement.prototype;
+const openerOf = (panel) => document.querySelector(`.nut [popovertarget="${panel.id}"]`);
+
+function closePanel(panel) {
+  if (!hasPopover) panel.classList.remove("mo");
+  else if (panel.matches(":popover-open")) panel.hidePopover();
+}
+
+function panelFallback() {
+  const opened = () => document.querySelector("[popover].mo");
+  document.addEventListener("click", (e) => {
+    const button = e.target.closest("[popovertarget]");
+    const target = button && $(button.getAttribute("popovertarget"));
+    const before = opened();
+    if (before && !before.contains(e.target)) closePanel(before);
+    if (!target) return;
+    if (button.getAttribute("popovertargetaction") === "hide") {
+      closePanel(target);
+      openerOf(target).focus();
+    } else if (target !== before) target.classList.add("mo");
+  });
+  document.addEventListener("keydown", (e) => {
+    const panel = e.key === "Escape" && opened();
+    if (!panel) return;
+    closePanel(panel);
+    openerOf(panel).focus();
+  });
+}
+
 /* ---------- Khởi động ---------- */
 
 let typing;
@@ -389,7 +421,7 @@ $("sach").addEventListener("click", (e) => {
   if (!b) return;
   if (!b.dataset.book) return;
   const link = linkFor(b.dataset.type, Number(b.dataset.book));
-  if ($("sach").matches(":popover-open")) $("sach").hidePopover();
+  closePanel($("sach"));
   if (location.hash === link) route();
   else location.hash = link;
 });
@@ -401,6 +433,7 @@ $("nho").addEventListener("click", () => changeReading({ size: SIZES[SIZES.index
 $("lon").addEventListener("click", () => changeReading({ size: SIZES[SIZES.indexOf(reading.size) + 1] }));
 $("kieu").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) changeReading({ font: b.dataset.kieu }); });
 
+if (!hasPopover) panelFallback();
 applyReading();
 renderVersions();
 try {
