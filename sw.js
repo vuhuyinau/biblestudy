@@ -1,6 +1,6 @@
 // Tệp này do tools/tao-sw.py tạo ra, đừng sửa tay.
 const PREFIX = "loi-kinh-thanh-";
-const CACHE = PREFIX + "f5698757913b";
+const CACHE = PREFIX + "8ea6ca91e191";
 const FILES = [
   "./",
   "manifest.webmanifest",
