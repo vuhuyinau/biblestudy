@@ -270,7 +270,7 @@ function renderNames() {
   const groups = data.nhom.map((name, i) => [name, data.nguoi.filter((p) => p.nhom === i && fold(p.ten).includes(q))]);
   $("danh-sach").innerHTML = groups.filter(([, list]) => list.length).map(([name, list]) =>
     `<h2>${escapeHtml(name)}</h2>` + list.map((p) =>
-      `<a href="#${p.id}"${p === person ? ' aria-current="page"' : ""}>${escapeHtml(p.ten)}<small>${p.soCau ? count(p.soCau) : "sách"}</small></a>`).join("")).join("")
+      `<a href="#${p.id}" data-gioi="${p.gioi}"${p === person ? ' aria-current="page"' : ""}>${escapeHtml(p.ten)}<small>${p.soCau ? count(p.soCau) : "sách"}</small></a>`).join("")).join("")
     || "<p>Không thấy tên này.</p>";
 }
 
@@ -280,6 +280,7 @@ function renderPerson() {
   const chapters = person.sach.reduce((n, [, a, z]) => n + z - a + 1, 0);
   document.title = `${person.ten} · Lời từng nhân vật Kinh Thánh`;
   $("ten").textContent = person.ten;
+  document.body.dataset.gioi = person.gioi;
   $("tom-tat").textContent = [
     spoken.length && `${count(person.soCau)} câu có lời nói, trong ${spoken.length} sách`,
     chapters && `${count(chapters)} chương sách, thơ hoặc thi-thiên`,

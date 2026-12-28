@@ -10,44 +10,50 @@
 
 :root{
   color-scheme:light;
-  --bg:#fff;--ink:#1b1512;--muted:#6b5d54;--red:#9b1c1f;--line:#e2d9d2;--mark:#ffe08a;--side:#5b1015;
+  /* Bảng màu của bộ ảnh cây gia phả: xanh là nam, hồng là nữ, đỏ là đường nối.
+     Màu mực dành cho Đức Chúa Trời (như ô gốc của cây), thiên sứ và các nhóm.
+     --*-chu là màu cho chữ nhỏ; hồng đậm hơn một chút để đủ tương phản trên nền kem. */
+  --bg:#fff4e5;--ink:#00091f;--muted:#565b6c;--red:#e0001e;--line:#e8d6bd;--mark:#ffc63e;--tren:#fff;
+  --nam:#0069e0;--nam-chu:#0069e0;--nu:#e0008e;--nu-chu:#d40086;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
   --read:var(--serif);--size:19px;
 }
 @media(prefers-color-scheme:dark){
-  :root:not([data-theme=light]){color-scheme:dark;--bg:#14110f;--ink:#f1e9e2;--muted:#b3a398;--red:#ff9a8c;--line:#3a302a;--mark:#6b5200;--side:#2a0b0e}
+  :root:not([data-theme=light]){color-scheme:dark;--bg:#00091f;--ink:#fff4e5;--muted:#b4b6c0;--red:#ff7a88;--line:#26304a;--mark:#7a5600;--tren:#00091f;--nam:#5ea6ff;--nam-chu:#5ea6ff;--nu:#ff6bc1;--nu-chu:#ff6bc1}
 }
-:root[data-theme=dark]{color-scheme:dark;--bg:#14110f;--ink:#f1e9e2;--muted:#b3a398;--red:#ff9a8c;--line:#3a302a;--mark:#6b5200;--side:#2a0b0e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#00091f;--ink:#fff4e5;--muted:#b4b6c0;--red:#ff7a88;--line:#26304a;--mark:#7a5600;--tren:#00091f;--nam:#5ea6ff;--nam-chu:#5ea6ff;--nu:#ff6bc1;--nu-chu:#ff6bc1}
 :root[data-font=sans]{--read:var(--sans)}
+[data-gioi]{--mau:var(--ink);--mau-chu:var(--ink)}
+[data-gioi=nam]{--mau:var(--nam);--mau-chu:var(--nam-chu)}
+[data-gioi=nu]{--mau:var(--nu);--mau-chu:var(--nu-chu)}
 
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
-a{color:var(--red)}
+a{color:var(--mau-chu)}
 h1,h2,h3,p{margin:0}
 input[type=search],button{min-height:44px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
 input[type=search]{width:100%;padding:8px 12px}
 button{padding:6px 14px;font-size:15px;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}
-button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(hover:hover){button:not(:disabled):hover{border-color:var(--red)}}
+button[aria-pressed=true]{background:var(--mau);border-color:var(--mau);color:var(--tren)}
+:focus-visible{outline:3px solid var(--mau);outline-offset:2px}
+@media(hover:hover){button:not(:disabled):hover{border-color:var(--mau)}}
 
 /* Danh sách nhân vật */
-#nav{display:flex;flex-direction:column;background:var(--side);color:#fff}
-#nav header{position:sticky;top:0;z-index:1;padding:max(20px,env(safe-area-inset-top)) 16px 12px;background:var(--side)}
-#nav input{color:var(--ink)}
-#nav :focus-visible{outline-color:#fff}
-.brand{margin-bottom:14px;font:600 25px/1.15 var(--serif)}
+#nav{display:flex;flex-direction:column}
+#nav header{position:sticky;top:0;z-index:1;padding:max(20px,env(safe-area-inset-top)) 16px 12px;background:var(--bg)}
+.brand{margin-bottom:14px;font:700 22px/1.2 var(--sans)}
 #danh-sach{padding:0 8px 24px}
 #danh-sach>p{padding:0 8px}
-#danh-sach h2{margin:18px 8px 4px;font-size:14px;color:#ffc9b8}
-#danh-sach a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border-radius:6px;color:inherit;text-decoration:none}
-#danh-sach a:hover{background:#ffffff1f}
-#danh-sach a[aria-current]{background:#fff;color:#5b1015;font-weight:600}
-#danh-sach small{font-size:13px;opacity:.85}
+#danh-sach h2{margin:18px 8px 4px;font-size:14px;color:var(--ink)}
+#danh-sach a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:6px 8px;border-radius:6px;font-weight:600;text-decoration:none}
+#danh-sach a:hover{box-shadow:inset 0 0 0 2px var(--mau)}
+#danh-sach a[aria-current]{background:var(--mau);color:var(--tren)}
+#danh-sach small{font-size:13px;font-weight:400;color:var(--muted)}
+#danh-sach a[aria-current] small{color:inherit}
 
 /* Thanh công cụ */
 .nut a,.nut button{display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;text-decoration:none}
@@ -70,7 +76,7 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:va
 #ds-ban label{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--line);cursor:pointer}
 #ds-ban label:has(:disabled){cursor:default}
 #ds-ban label:has(:disabled:not(:checked)){opacity:.5}
-#ds-ban input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--red)}
+#ds-ban input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--mau)}
 #ds-ban small{display:block;font-size:13px;color:var(--muted)}
 #co,#kieu{display:flex;align-items:center;gap:8px;margin-top:8px}
 #co>*,#kieu>*{flex:1}
@@ -78,7 +84,8 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:va
 output{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Phần đọc */
-h1{margin-bottom:8px;font:600 clamp(32px,5vw,48px)/1.08 var(--serif);color:var(--red)}
+/* Tên nằm trong khung bo góc như một ô của cây gia phả */
+h1{width:fit-content;max-width:100%;margin-bottom:12px;padding:8px 18px 10px;border:3px solid var(--mau);border-radius:8px;font:700 clamp(26px,4vw,38px)/1.2 var(--sans);color:var(--mau)}
 .note{margin-bottom:16px;font-size:14px;color:var(--muted)}
 .note:empty{display:none}
 .muc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
@@ -86,7 +93,7 @@ h1{margin-bottom:8px;font:600 clamp(32px,5vw,48px)/1.08 var(--serif);color:var(-
 .doan{container-type:inline-size}
 article{margin-bottom:26px;font:400 var(--size)/1.7 var(--read);font-optical-sizing:auto;overflow-wrap:break-word}
 article>p{max-width:68ch}
-article h3{margin-bottom:2px;font:600 14px/1.5 var(--sans);color:var(--red)}
+article h3{margin-bottom:2px;font:600 14px/1.5 var(--sans);color:var(--mau-chu)}
 article h3 span{font-weight:400;color:var(--muted)}
 article sup{margin-right:3px;font:12px/1 var(--sans);color:var(--muted)}
 article strong{font-weight:680}
@@ -136,7 +143,7 @@ summary{min-height:44px;font-weight:600;cursor:pointer}
 /* Máy tính bảng, máy tính: danh sách bên trái, thanh công cụ ở trên */
 @media(min-width:800px){
   body{display:grid;grid-template-columns:270px minmax(0,1fr)}
-  #nav{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto}
+  #nav{position:sticky;border-inline-end:1px solid var(--line);top:0;height:100vh;height:100dvh;overflow-y:auto}
   main{padding:0 max(24px,3vw) 80px}
   .top{position:sticky;top:0;z-index:2;display:flex;gap:8px;margin:0 calc(-1*max(24px,3vw)) 28px;padding:12px max(24px,3vw);background:var(--bg);border-bottom:1px solid var(--line)}
   .top input{flex:1 1 160px;max-width:380px}
