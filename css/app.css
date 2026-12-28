@@ -12,8 +12,8 @@
 
 :root{
   color-scheme:only light;
-  /* Bảng màu của bộ ảnh cây gia phả: xanh là nam, hồng là nữ, đỏ là đường nối (ở đây: lời Chúa, thiên sứ, các nhóm).
-     Màu mực dành cho Đức Chúa Trời (như ô gốc của cây), thiên sứ và các nhóm.
+  /* Bảng màu của bộ ảnh cây gia phả: xanh là nam, hồng là nữ, đỏ là đường nối
+     (ở đây: Đức Chúa Trời, thiên sứ và các nhóm). Màu mực là lời kể.
      --*-chu là màu cho chữ nhỏ; hồng đậm hơn một chút để đủ tương phản trên nền kem. */
   --bg:#fff1e0;--ink:#00091f;--muted:#565b6c;--red:#e0001e;--line:#e8d6bd;--mark:#ffc63e;--tren:#fff;
   --nam:#0069e0;--nam-chu:#0069e0;--nu:#e0008e;--nu-chu:#d40086;
@@ -21,10 +21,10 @@
   --size:19px;
   --gian:.46em; /* rộng bằng hai khoảng trắng: cộng khoảng có sẵn là ba */
 }
-/* --mau-loi là màu lời nói. Người có tên màu mực thì lời màu đỏ, để khác với lời kể. */
-[data-gioi]{--mau:var(--ink);--mau-chu:var(--ink);--mau-loi:var(--red)}
-[data-gioi=nam]{--mau:var(--nam);--mau-chu:var(--nam-chu);--mau-loi:var(--nam-chu)}
-[data-gioi=nu]{--mau:var(--nu);--mau-chu:var(--nu-chu);--mau-loi:var(--nu-chu)}
+/* Mỗi nhân vật một màu cho cả tên, địa chỉ câu và lời nói. */
+[data-gioi]{--mau:var(--red);--mau-chu:var(--red)}
+[data-gioi=nam]{--mau:var(--nam);--mau-chu:var(--nam-chu)}
+[data-gioi=nu]{--mau:var(--nu);--mau-chu:var(--nu-chu)}
 
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -92,7 +92,7 @@ article>p{max-width:84ch}
 article p>small,.trong{word-spacing:normal}
 .dia-chi{display:inline-block;max-width:100%;font:600 .75em/1.5 var(--sans);word-spacing:normal;color:var(--mau-chu)}
 article sup{margin-right:5px;font:12px/1 var(--sans);color:var(--muted)}
-article strong{font-style:normal;font-weight:500;color:var(--mau-loi)}
+article strong{font-style:normal;font-weight:500;color:var(--mau-chu)}
 mark{background:var(--mark);color:var(--ink)}
 .trong{font:14px/1.5 var(--sans);color:var(--muted)}
 #dau-cot{display:none}
