@@ -11,7 +11,7 @@
 @font-face{font-family:"Chu Cao Sans";src:url(../fonts/chu-cao-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+2212}
 
 :root{
-  color-scheme:light;
+  color-scheme:only light;
   /* Bảng màu của bộ ảnh cây gia phả: xanh là nam, hồng là nữ, đỏ là đường nối (ở đây: lời Chúa, thiên sứ, các nhóm).
      Màu mực dành cho Đức Chúa Trời (như ô gốc của cây), thiên sứ và các nhóm.
      --*-chu là màu cho chữ nhỏ; hồng đậm hơn một chút để đủ tương phản trên nền kem. */
@@ -21,10 +21,6 @@
   --size:19px;
   --gian:.46em; /* rộng bằng hai khoảng trắng: cộng khoảng có sẵn là ba */
 }
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme=light]){color-scheme:dark;--bg:#00091f;--ink:#fff4e5;--muted:#b4b6c0;--red:#ff7a88;--line:#26304a;--mark:#7a5600;--tren:#00091f;--nam:#5ea6ff;--nam-chu:#5ea6ff;--nu:#ff6bc1;--nu-chu:#ff6bc1}
-}
-:root[data-theme=dark]{color-scheme:dark;--bg:#00091f;--ink:#fff4e5;--muted:#b4b6c0;--red:#ff7a88;--line:#26304a;--mark:#7a5600;--tren:#00091f;--nam:#5ea6ff;--nam-chu:#5ea6ff;--nu:#ff6bc1;--nu-chu:#ff6bc1}
 /* --mau-loi là màu lời nói. Người có tên màu mực thì lời màu đỏ, để khác với lời kể. */
 [data-gioi]{--mau:var(--ink);--mau-chu:var(--ink);--mau-loi:var(--red)}
 [data-gioi=nam]{--mau:var(--nam);--mau-chu:var(--nam-chu);--mau-loi:var(--nam-chu)}
