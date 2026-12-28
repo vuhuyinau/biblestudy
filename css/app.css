@@ -15,7 +15,7 @@
   /* Bảng màu của bộ ảnh cây gia phả: xanh là nam, hồng là nữ, đỏ là đường nối (ở đây: lời Chúa, thiên sứ, các nhóm).
      Màu mực dành cho Đức Chúa Trời (như ô gốc của cây), thiên sứ và các nhóm.
      --*-chu là màu cho chữ nhỏ; hồng đậm hơn một chút để đủ tương phản trên nền kem. */
-  --bg:#fff4e5;--ink:#00091f;--muted:#565b6c;--red:#e0001e;--line:#e8d6bd;--mark:#ffc63e;--tren:#fff;
+  --bg:#fff1e0;--ink:#00091f;--muted:#565b6c;--red:#e0001e;--line:#e8d6bd;--mark:#ffc63e;--tren:#fff;
   --nam:#0069e0;--nam-chu:#0069e0;--nu:#e0008e;--nu-chu:#d40086;
   --sans:"Chu Cao Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --size:19px;
