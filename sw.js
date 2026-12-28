@@ -1,19 +1,19 @@
 // Tệp này do tools/tao-sw.py tạo ra, đừng sửa tay.
 const PREFIX = "loi-kinh-thanh-";
-const CACHE = PREFIX + "da2346fa73c0";
+const CACHE = PREFIX + "064308eb0cee";
 const FILES = [
   "./",
   "manifest.webmanifest",
   "css/app.css",
   "js/app.js",
-  "fonts/be-vietnam-pro-latin-400-normal.woff2",
-  "fonts/be-vietnam-pro-latin-600-normal.woff2",
-  "fonts/be-vietnam-pro-latin-700-normal.woff2",
-  "fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
-  "fonts/be-vietnam-pro-vietnamese-600-normal.woff2",
-  "fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
-  "fonts/source-serif-4-latin-opsz-normal.woff2",
-  "fonts/source-serif-4-vietnamese-opsz-normal.woff2",
+  "fonts/chu-cao-sans-latin-400-normal.woff2",
+  "fonts/chu-cao-sans-latin-600-normal.woff2",
+  "fonts/chu-cao-sans-latin-700-normal.woff2",
+  "fonts/chu-cao-sans-vietnamese-400-normal.woff2",
+  "fonts/chu-cao-sans-vietnamese-600-normal.woff2",
+  "fonts/chu-cao-sans-vietnamese-700-normal.woff2",
+  "fonts/chu-cao-serif-latin-opsz-normal.woff2",
+  "fonts/chu-cao-serif-vietnamese-opsz-normal.woff2",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",
