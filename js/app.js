@@ -1,7 +1,7 @@
 // Dữ liệu: data/nhan-vat.json (ai nói câu nào), data/sach/NN.json (lời Kinh Thánh, chỉ tải khi cần).
 //   người.loi  = [[sách, chương, từ câu, đến câu, ghi chú], …]
 //   người.sach = [[sách, từ chương, đến chương], …]
-//   người.rieng["sách.chương.câu"] = [đầu, cuối, …]: phần in đậm riêng của người này trong câu có nhiều người nói
+//   người.rieng["sách.chương.câu"] = [đầu, cuối, …]: phần tô màu riêng của người này trong câu có nhiều người nói
 //   sách.loi[chương-1][câu-1] = 0 (chỉ lời kể) | 1 (cả câu là lời nói) | [đầu, cuối, …]
 // Bản dịch khác: data/ban-dich/<bản>/NN.json, cùng dạng và đã xếp theo số câu của bản 1925.
 //   sách.rieng["người|chương.câu"] thay cho người.rieng
@@ -78,7 +78,7 @@ const loadBooks = (list) => Promise.all([...new Set(list)].flatMap((b) => needed
 const verseText = (book, chapter, verse, version) => bookOf(book, version).cau[chapter - 1][verse - 1] || "";
 const passage = (book, chapter, from, to, note, source) => ({ book, chapter, from, to, note, source });
 
-/** Các khoảng in đậm trong một câu. */
+/** Các khoảng tô màu trong một câu. */
 function boldSpans(p, verse, version) {
   if (p.source === "nguyen") return [];
   const own = p.source === "loi" && (version === BASE

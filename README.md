@@ -1,6 +1,6 @@
 # Lời từng nhân vật Kinh Thánh
 
-Webapp tra cứu: chọn một nhân vật để đọc mọi lời người đó nói trong Kinh Thánh. Lời nói được in đậm, câu chỉ có lời kể được bỏ.
+Webapp tra cứu: chọn một nhân vật để đọc mọi lời người đó nói trong Kinh Thánh. Lời nói được tô màu, câu chỉ có lời kể được bỏ.
 
 - Năm bản dịch, đọc riêng hoặc song song đến ba bản: Bản 1925, Kinh Thánh Hiện Đại, Berean Standard Bible, World English Bible, King James Version
 - 402 nhân vật, xếp theo sách, chương, câu
@@ -34,7 +34,7 @@ Mở <http://localhost:8000>. Mở thẳng tệp `index.html` sẽ không chạy
 | --- | --- |
 | `index.html`, `css/`, `js/` | Trang và mã nguồn |
 | `data/nhan-vat.json` | Ai nói câu nào |
-| `data/sach/01.json` … `66.json` | Bản 1925: lời Kinh Thánh và vị trí in đậm, chỉ tải khi cần |
+| `data/sach/01.json` … `66.json` | Bản 1925: lời Kinh Thánh và vị trí tô màu, chỉ tải khi cần |
 | `data/ban-dich/<bản>/` | Các bản dịch khác, cùng dạng, xếp theo số câu của bản 1925 |
 | `fonts/` | Be Vietnam Pro, kéo cao thêm 7% |
 | `sw.js` | Lưu trang để đọc khi không có mạng |
@@ -47,12 +47,12 @@ Sau khi sửa bất kỳ tệp nào của trang, chạy `python3 tools/tao-sw.py
 
 Bản 1925 không có dấu ngoặc kép, nên chỗ bắt đầu và kết thúc lời nói được máy tính ra và chỉ soát tay ở các câu khó. Có thể còn chỗ lệch.
 
-Ở các bản khác, phần in đậm theo dấu ngoặc kép của chính bản đó. King James không có dấu ngoặc nên đối chiếu với World English Bible. Vài câu chỉ thuật lại ý, nên không có chữ in đậm.
+Ở các bản khác, phần tô màu theo dấu ngoặc kép của chính bản đó. King James không có dấu ngoặc nên đối chiếu với World English Bible. Vài câu chỉ thuật lại ý, nên không có chữ tô màu.
 
 ## Nguồn và giấy phép
 
 - Lời Kinh Thánh: bản dịch 1925, lấy từ [kinhthanh.httlvn.org](https://kinhthanh.httlvn.org/?v=VI1934). [eBible.org](https://ebible.org/vie1934/copyright.htm) ghi bản này thuộc phạm vi công cộng.
-- Kinh Thánh Hiện Đại: Biblica® Thiên Ban Kinh Thánh Hiện Đại™, © 2015 Biblica, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bản gốc có miễn phí tại [biblica.com](https://www.biblica.com) và [open.bible](https://open.bible). Lời được giữ nguyên, bỏ tiêu đề đoạn và cước chú, thêm vị trí in đậm. Các tệp trong `data/ban-dich/kthd/` cũng theo giấy phép CC BY-SA 4.0. Biblica không bảo trợ trang này.
+- Kinh Thánh Hiện Đại: Biblica® Thiên Ban Kinh Thánh Hiện Đại™, © 2015 Biblica, Inc., [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Bản gốc có miễn phí tại [biblica.com](https://www.biblica.com) và [open.bible](https://open.bible). Lời được giữ nguyên, bỏ tiêu đề đoạn và cước chú, thêm vị trí tô màu. Các tệp trong `data/ban-dich/kthd/` cũng theo giấy phép CC BY-SA 4.0. Biblica không bảo trợ trang này.
 - [Berean Standard Bible](https://berean.bible/licensing.htm), [World English Bible](https://ebible.org/engwebp/copyright.htm) và King James Version: phạm vi công cộng.
 - Tệp nguồn của các bản dịch: [BibleNLP/ebible](https://github.com/BibleNLP/ebible), [Hayg-Hay/Maranatha](https://github.com/Hayg-Hay/Maranatha) (tệp USFM gốc của Kinh Thánh Hiện Đại), [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) và [seven1m/open-bibles](https://github.com/seven1m/open-bibles).
 - Ai nói câu nào: [Glyssen](https://github.com/sillsdev/Glyssen), © 2014-2020 SIL LSDev và Faith Comes By Hearing, giấy phép MIT (`giay-phep/Glyssen-MIT.txt`).
