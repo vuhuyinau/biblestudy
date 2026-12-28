@@ -85,7 +85,7 @@ output{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Phần đọc */
 /* Tên nằm trong khung bo góc như một ô của cây gia phả */
-h1{width:fit-content;max-width:100%;margin-bottom:12px;padding:8px 18px 10px;border:3px solid var(--mau);border-radius:8px;font:700 clamp(26px,4vw,38px)/1.2 var(--sans);color:var(--mau)}
+h1{margin-bottom:6px;font:700 clamp(26px,4vw,38px)/1.2 var(--sans);color:var(--mau)}
 .note{margin-bottom:16px;font-size:14px;color:var(--muted)}
 .note:empty{display:none}
 .muc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
