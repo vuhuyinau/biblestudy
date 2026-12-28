@@ -6,7 +6,7 @@ Webapp tra cứu: chọn một nhân vật để đọc mọi lời người đ�
 - 402 nhân vật, xếp theo sách, chương, câu
 - Tìm nhân vật, tìm chữ trong lời nói (gõ có dấu hay không dấu đều được)
 - Đường dẫn riêng cho từng nhân vật và từng sách, ví dụ `#da-vit/loi/i-sa-mu-en`
-- Chỉnh cỡ chữ, kiểu chữ; tự theo nền sáng hoặc tối của máy
+- Chỉnh cỡ chữ; tự theo nền sáng hoặc tối của máy
 - Cài lên màn hình chính và đọc được khi không có mạng (bản 1925 có sẵn trọn bộ, bản khác có những sách đã mở)
 - Bố cục riêng cho điện thoại, máy tính bảng và máy tính
 
@@ -36,7 +36,7 @@ Mở <http://localhost:8000>. Mở thẳng tệp `index.html` sẽ không chạy
 | `data/nhan-vat.json` | Ai nói câu nào |
 | `data/sach/01.json` … `66.json` | Bản 1925: lời Kinh Thánh và vị trí in đậm, chỉ tải khi cần |
 | `data/ban-dich/<bản>/` | Các bản dịch khác, cùng dạng, xếp theo số câu của bản 1925 |
-| `fonts/` | Source Serif 4 và Be Vietnam Pro, kéo cao thêm 15% |
+| `fonts/` | Be Vietnam Pro, kéo cao thêm 7% |
 | `sw.js` | Lưu trang để đọc khi không có mạng |
 | `tools/tao-sw.py` | Tạo lại `sw.js` |
 | `tools/cao-chu.py` | Tạo lại phông trong `fonts/` với độ cao khác |
@@ -57,4 +57,4 @@ Bản 1925 không có dấu ngoặc kép, nên chỗ bắt đầu và kết thú
 - Tệp nguồn của các bản dịch: [BibleNLP/ebible](https://github.com/BibleNLP/ebible), [Hayg-Hay/Maranatha](https://github.com/Hayg-Hay/Maranatha) (tệp USFM gốc của Kinh Thánh Hiện Đại), [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) và [seven1m/open-bibles](https://github.com/seven1m/open-bibles).
 - Ai nói câu nào: [Glyssen](https://github.com/sillsdev/Glyssen), © 2014-2020 SIL LSDev và Faith Comes By Hearing, giấy phép MIT (`giay-phep/Glyssen-MIT.txt`).
 - Vị trí dấu ngoặc: [MACULA Quotation and Speaker Data](https://github.com/Clear-Bible/speaker-quotations), © 2023 Clear Bible, Inc., [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Dữ liệu đã được xử lý lại để khớp bản 1925.
-- Phông chữ: Source Serif 4 và Be Vietnam Pro, SIL Open Font License 1.1 (giấy phép trong `fonts/`). Bản dùng ở đây được kéo cao và đổi tên thành Chu Cao Serif, Chu Cao Sans.
+- Phông chữ: Be Vietnam Pro, SIL Open Font License 1.1 (giấy phép trong `fonts/`). Bản dùng ở đây được kéo cao và đổi tên thành Chu Cao Sans.

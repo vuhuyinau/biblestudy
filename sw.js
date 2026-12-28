@@ -1,6 +1,6 @@
 // Tệp này do tools/tao-sw.py tạo ra, đừng sửa tay.
 const PREFIX = "loi-kinh-thanh-";
-const CACHE = PREFIX + "064308eb0cee";
+const CACHE = PREFIX + "38ba753c7acf";
 const FILES = [
   "./",
   "manifest.webmanifest",
@@ -12,8 +12,6 @@ const FILES = [
   "fonts/chu-cao-sans-vietnamese-400-normal.woff2",
   "fonts/chu-cao-sans-vietnamese-600-normal.woff2",
   "fonts/chu-cao-sans-vietnamese-700-normal.woff2",
-  "fonts/chu-cao-serif-latin-opsz-normal.woff2",
-  "fonts/chu-cao-serif-vietnamese-opsz-normal.woff2",
   "icons/icon-180.png",
   "icons/icon-192.png",
   "icons/icon-512.png",

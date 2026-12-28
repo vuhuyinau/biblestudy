@@ -309,19 +309,17 @@ function route() {
   render();
 }
 
-/* ---------- Cỡ chữ, kiểu chữ ---------- */
+/* ---------- Cỡ chữ ---------- */
 
 const SIZES = [16, 17, 18, 19, 21, 23, 26];
-const reading = { size: SIZES.includes(stored.size) ? stored.size : 19, font: stored.font === "sans" ? "sans" : "serif" };
+const reading = { size: SIZES.includes(stored.size) ? stored.size : 19 };
 
 function applyReading() {
   const at = SIZES.indexOf(reading.size);
   document.documentElement.style.setProperty("--size", `${reading.size}px`);
-  document.documentElement.dataset.font = reading.font;
   $("co-so").textContent = reading.size;
   $("nho").disabled = at === 0;
   $("lon").disabled = at === SIZES.length - 1;
-  for (const b of $("kieu").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.kieu === reading.font);
 }
 
 function changeReading(change) {
@@ -400,7 +398,6 @@ $("them").addEventListener("click", showMore);
 $("ds-ban").addEventListener("change", (e) => chooseVersion(e.target.value, e.target.checked));
 $("nho").addEventListener("click", () => changeReading({ size: SIZES[SIZES.indexOf(reading.size) - 1] }));
 $("lon").addEventListener("click", () => changeReading({ size: SIZES[SIZES.indexOf(reading.size) + 1] }));
-$("kieu").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) changeReading({ font: b.dataset.kieu }); });
 
 if (!hasPopover) panelFallback();
 applyReading();

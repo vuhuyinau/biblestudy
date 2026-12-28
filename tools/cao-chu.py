@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Làm chữ cao hơn mà giữ nguyên bề ngang: nhân tọa độ dọc của phông gốc với một hệ số.
 
-Dùng: python3 tools/cao-chu.py <thư mục phông gốc .woff2> [hệ số, mặc định 1.15]
+Dùng: python3 tools/cao-chu.py <thư mục phông gốc .woff2> [hệ số, mặc định 1.07]
 Cần: pip install fonttools brotli
-Phông gốc: Source Serif 4 và Be Vietnam Pro từ Fontsource. Bản sửa mang tên khác theo giấy phép OFL.
+Phông gốc: Be Vietnam Pro từ Fontsource. Bản sửa mang tên khác theo giấy phép OFL.
 """
 import pathlib
 import sys
@@ -11,9 +11,9 @@ import sys
 from fontTools.ttLib import TTFont
 
 SOURCE = pathlib.Path(sys.argv[1])
-FACTOR = float(sys.argv[2]) if len(sys.argv) > 2 else 1.15
+FACTOR = float(sys.argv[2]) if len(sys.argv) > 2 else 1.07
 OUT = pathlib.Path(__file__).resolve().parent.parent / "fonts"
-NAMES = {"source-serif-4": ("chu-cao-serif", "Chu Cao Serif"), "be-vietnam-pro": ("chu-cao-sans", "Chu Cao Sans")}
+NAMES = {"be-vietnam-pro": ("chu-cao-sans", "Chu Cao Sans")}
 
 scale = lambda n: round(n * FACTOR)
 
@@ -31,10 +31,6 @@ def scale_glyphs(font):
         glyph.removeHinting()
     for name in font.getGlyphOrder():
         font["glyf"][name].recalcBounds(font["glyf"])
-    if "gvar" in font:
-        for variations in font["gvar"].variations.values():
-            for v in variations:
-                v.coordinates = [c and (c[0], scale(c[1])) for c in v.coordinates]
 
 
 def scale_positions(node, seen):
@@ -71,7 +67,7 @@ for path in sorted(SOURCE.glob("*.woff2")):
     for record in font["name"].names:
         text = record.toUnicode()
         if record.nameID != 0:
-            for old in ("Source Serif 4", "SourceSerif4", "Be Vietnam Pro", "BeVietnamPro"):
+            for old in ("Be Vietnam Pro", "BeVietnamPro"):
                 text = text.replace(old, family if " " in old else family.replace(" ", ""))
             record.string = text
     font.flavor = "woff2"
