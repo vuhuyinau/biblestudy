@@ -84,12 +84,10 @@ button[aria-pressed=true]{background:var(--mau);border-color:var(--mau);color:va
 output{text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 
 /* Phần đọc */
-/* Tên nằm trong khung bo góc như một ô của cây gia phả */
-h1{margin-bottom:6px;font:700 clamp(26px,4vw,38px)/1.2 var(--sans);color:var(--mau)}
+h1{margin-bottom:20px;font:700 clamp(26px,4vw,38px)/1.2 var(--sans);color:var(--mau)}
 .note{margin-bottom:16px;font-size:14px;color:var(--muted)}
 .note:empty{display:none}
-.muc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:20px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
-.muc h2{flex:1 1 180px;font:600 26px/1.2 var(--serif)}
+#tron{margin-bottom:20px}
 .doan{container-type:inline-size}
 article{margin-bottom:26px;font:400 var(--size)/1.7 var(--read);font-optical-sizing:auto;overflow-wrap:break-word}
 article>p{max-width:68ch}
@@ -135,8 +133,8 @@ summary{min-height:44px;font-weight:600;cursor:pointer}
   .nut{position:fixed;inset:auto 0 0;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--line)}
   .nut a,.nut button{flex-direction:column;gap:2px;min-height:60px;padding:6px 2px;border:0;border-radius:0;background:none;font-size:13px;line-height:1.25}
   .nut small{display:none}
+  #sach-nay{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
   [popover]{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:78vh;max-height:78dvh;padding-bottom:calc(20px + env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:14px 14px 0 0}
-  .muc h2{flex-basis:100%}
   [popover]::backdrop{background:#0008}
 }
 
@@ -161,10 +159,10 @@ summary{min-height:44px;font-weight:600;cursor:pointer}
   .top{margin-inline-start:-3vw;padding-inline-start:3vw}
   #mo-sach{display:none}
   #sach{display:block;inset:0 auto 0 280px;width:240px;height:100dvh;max-height:none;border-width:0 1px 0 0;border-radius:0;box-shadow:none}
-  #sach header button{display:none}
+  #sach header,.ke{display:none}
 }
 
 @media print{
-  #nav,.top,.muc button,#them,.ke,details,[popover]{display:none!important}
+  #nav,.top,#tron,#them,.ke,details,[popover]{display:none!important}
   body,main{display:block;padding:0}
 }

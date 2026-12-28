@@ -142,7 +142,8 @@ const viewPassages = () =>
 
 /* ---------- Hiện ra ---------- */
 
-const reference = (p) => `${data.sach[p.book].ten} ${p.chapter}:${p.from}${p.to > p.from ? `-${p.to}` : ""}`;
+/** Tên sách chỉ ghi khi tìm, vì lúc đó các câu đến từ nhiều sách. */
+const reference = (p, q) => `${q ? `${data.sach[p.book].ten} ` : ""}${p.chapter}:${p.from}${p.to > p.from ? `-${p.to}` : ""}`;
 
 function findHits(text, q) {
   const folded = q ? [...text].map(fold).join("") : "";
@@ -193,12 +194,6 @@ function parallelHtml(p, q) {
   return rows;
 }
 
-function passageText(p, version) {
-  const verses = [];
-  for (let v = p.from; v <= p.to; v++) verses.push(verseText(p.book, p.chapter, v, version));
-  return verses.filter(Boolean).join(" ");
-}
-
 function showMore() {
   const q = query();
   let verses = 0;
@@ -209,7 +204,7 @@ function showMore() {
   $("ket-qua").insertAdjacentHTML("beforeend", next.map((p) => {
     const note = p.note ? ` <span>(${NOTES[p.note]})</span>` : "";
     const body = chosen.length > 1 ? parallelHtml(p, q) : `<p lang="${chosen[0].lang}">${passageHtml(p, chosen[0], { numbers: true, q })}</p>`;
-    return `<article><h3>${escapeHtml(reference(p))}${note}</h3>${body}</article>`;
+    return `<article><h3>${escapeHtml(reference(p, q))}${note}</h3>${body}</article>`;
   }).join(""));
   $("them").hidden = shown >= passages.length;
   $("them").textContent = `Xem thêm (còn ${count(passages.length - shown)} đoạn)`;
@@ -218,13 +213,13 @@ function showMore() {
 /** Các nút sách theo thứ tự, để biết sách trước và sách sau. */
 const bookButtons = () => [...$("sach").querySelectorAll("button[data-book]")];
 
-function renderHeading(q) {
+function renderBookNav(q) {
   const buttons = bookButtons();
   const at = buttons.findIndex((b) => b.dataset.type === view.type && Number(b.dataset.book) === view.book);
   buttons.forEach((b, i) => b.setAttribute("aria-pressed", !q && i === at));
   const name = data.sach[view.book].ten;
-  $("ten-sach").textContent = q ? "Kết quả tìm" : name;
   $("sach-nay").textContent = name;
+  $("mo-sach").setAttribute("aria-label", `Sách đang đọc: ${name}`);
   for (const [id, target, label] of [["truoc", buttons[at - 1], "Trước"], ["sau", buttons[at + 1], "Tiếp"]]) {
     $(id).hidden = Boolean(q) || !target;
     if (!target) continue;
@@ -261,7 +256,7 @@ async function render() {
   $("tron").setAttribute("aria-pressed", fullChapters);
   $("dau-cot").innerHTML = chosen.length > 1 ? chosen.map((v) => `<b>${v.ten}</b>`).join("") : "";
   $("cot").className = `c${chosen.length}`;
-  renderHeading(q);
+  renderBookNav(q);
   showMore();
 }
 
@@ -277,19 +272,15 @@ function renderNames() {
 function renderPerson() {
   const spoken = [...new Set(person.loi.map((r) => r[0]))];
   const written = [...new Set(person.sach.map((r) => r[0]))];
-  const chapters = person.sach.reduce((n, [, a, z]) => n + z - a + 1, 0);
   document.title = `${person.ten} · Lời từng nhân vật Kinh Thánh`;
   $("ten").textContent = person.ten;
   document.body.dataset.gioi = person.gioi;
-  $("tom-tat").textContent = [
-    spoken.length && `${count(person.soCau)} câu có lời nói, trong ${spoken.length} sách`,
-    chapters && `${count(chapters)} chương sách, thơ hoặc thi-thiên`,
-  ].filter(Boolean).join(" · ");
   const button = (type, book, extra = "") =>
     `<button type="button" data-type="${type}" data-book="${book}">${escapeHtml(data.sach[book].ten)}${extra}</button>`;
+  const both = spoken.length && written.length;
   $("ds-sach").innerHTML =
-    (spoken.length ? "<h3>Lời nói</h3>" + spoken.map((b) => button("loi", b, `<small>${count(person.theoSach[b])}</small>`)).join("") : "") +
-    (written.length ? "<h3>Sách, thơ và thi-thiên</h3>" + written.map((b) => button("sach", b)).join("") : "");
+    (both ? "<h3>Lời nói</h3>" : "") + spoken.map((b) => button("loi", b, `<small>${count(person.theoSach[b])}</small>`)).join("") +
+    (both ? "<h3>Sách, thơ và thi-thiên</h3>" : "") + written.map((b) => button("sach", b)).join("");
 }
 
 /* ---------- Đường dẫn: #nhan-vat, #nhan-vat/loi/sach, #nhan-vat/sach/sach ---------- */
@@ -327,7 +318,7 @@ function applyReading() {
   const at = SIZES.indexOf(reading.size);
   document.documentElement.style.setProperty("--size", `${reading.size}px`);
   document.documentElement.dataset.font = reading.font;
-  $("co-so").textContent = $("co-nay").textContent = reading.size;
+  $("co-so").textContent = reading.size;
   $("nho").disabled = at === 0;
   $("lon").disabled = at === SIZES.length - 1;
   for (const b of $("kieu").querySelectorAll("button")) b.setAttribute("aria-pressed", b.dataset.kieu === reading.font);
@@ -356,28 +347,6 @@ function chooseVersion(id, on) {
   renderVersions();
   $(`ban-${id}`).focus();
   render();
-}
-
-/* ---------- Sao chép ---------- */
-
-async function copy() {
-  const title = (p) => reference(p) + (p.note ? ` (${NOTES[p.note]})` : "");
-  const many = chosen.length > 1;
-  const names = chosen.map((v) => v.ten).join(", ");
-  const label = (v) => (many ? `[${v.ngan}] ` : "");
-  const plain = [`${person.ten} (${names})`, ...passages.map((p) =>
-    [title(p), ...chosen.map((v) => label(v) + passageText(p, v))].join("\n"))].join("\n\n");
-  const html = `<h2>${escapeHtml(person.ten)}</h2><p>${names}</p>` + passages.map((p) =>
-    `<p>${[escapeHtml(title(p)), ...chosen.map((v) => label(v) + passageHtml(p, v, { numbers: false, q: "" }))].join("<br>")}</p>`).join("");
-  const blob = (type, text) => new Blob([text], { type });
-  let message = "Đã sao chép";
-  try {
-    await navigator.clipboard.write([new ClipboardItem({ "text/plain": blob("text/plain", plain), "text/html": blob("text/html", html) })]);
-  } catch {
-    try { await navigator.clipboard.writeText(plain); } catch { message = "Không sao chép được"; }
-  }
-  $("chep").textContent = message;
-  setTimeout(() => { $("chep").textContent = "Sao chép"; }, 2000);
 }
 
 /* ---------- Bảng chọn ---------- */
@@ -428,7 +397,6 @@ $("sach").addEventListener("click", (e) => {
 });
 $("tron").addEventListener("click", () => { fullChapters = !fullChapters; render(); });
 $("them").addEventListener("click", showMore);
-$("chep").addEventListener("click", copy);
 $("ds-ban").addEventListener("change", (e) => chooseVersion(e.target.value, e.target.checked));
 $("nho").addEventListener("click", () => changeReading({ size: SIZES[SIZES.indexOf(reading.size) - 1] }));
 $("lon").addEventListener("click", () => changeReading({ size: SIZES[SIZES.indexOf(reading.size) + 1] }));
