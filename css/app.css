@@ -94,8 +94,7 @@ article{margin-bottom:34px;font:italic 300 var(--size)/2.15 var(--sans);overflow
 article p{word-spacing:var(--gian)}
 article>p{max-width:84ch}
 article p>small,.trong{word-spacing:normal}
-article h3{margin-bottom:2px;font:600 14px/1.5 var(--sans);color:var(--mau-chu)}
-article h3 span{font-weight:400;color:var(--muted)}
+.dia-chi{display:inline-block;max-width:100%;font:600 .75em/1.5 var(--sans);word-spacing:normal;color:var(--mau-chu)}
 article sup{margin-right:5px;font:12px/1 var(--sans);color:var(--muted)}
 article strong{font-style:normal;font-weight:500;color:var(--mau-loi)}
 mark{background:var(--mark);color:var(--ink)}

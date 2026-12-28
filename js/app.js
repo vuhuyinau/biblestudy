@@ -145,6 +145,10 @@ const viewPassages = () =>
 /** Tên sách chỉ ghi khi tìm, vì lúc đó các câu đến từ nhiều sách. */
 const reference = (p, q) => `${q ? `${data.sach[p.book].ten} ` : ""}${p.chapter}:${p.from}${p.to > p.from ? `-${p.to}` : ""}`;
 
+/** Địa chỉ trong ngoặc, đứng ngay sau chữ cuối của câu. */
+const referenceHtml = (p, q) =>
+  ` <span class="dia-chi">(${escapeHtml(reference(p, q))}${p.note ? `, ${NOTES[p.note]}` : ""})</span>`;
+
 function findHits(text, q) {
   const folded = q ? [...text].map(fold).join("") : "";
   const hits = [];
@@ -187,9 +191,9 @@ function parallelHtml(p, q) {
   for (let v = p.from; v <= p.to; v++) {
     const cells = chosen.map((version) => [version, verseHtml(p, v, version, q)]);
     if (!cells.some(([, html]) => html)) continue;
-    const number = p.to > p.from ? `<sup>${v}</sup>` : "";
+    const address = referenceHtml({ ...p, from: v, to: v }, q);
     rows += `<div class="hang">${cells.map(([version, html]) =>
-      `<p lang="${version.lang}"><small>${version.ngan}</small>${html ? number + html : '<span class="trong">Không có câu riêng ở bản này</span>'}</p>`).join("")}</div>`;
+      `<p lang="${version.lang}"><small>${version.ngan}</small>${html ? html + address : '<span class="trong">Không có câu riêng ở bản này</span>'}</p>`).join("")}</div>`;
   }
   return rows;
 }
@@ -202,9 +206,8 @@ function showMore() {
   const next = passages.slice(shown, end);
   shown = end;
   $("ket-qua").insertAdjacentHTML("beforeend", next.map((p) => {
-    const note = p.note ? ` <span>(${NOTES[p.note]})</span>` : "";
-    const body = chosen.length > 1 ? parallelHtml(p, q) : `<p lang="${chosen[0].lang}">${passageHtml(p, chosen[0], { numbers: true, q })}</p>`;
-    return `<article><h3>${escapeHtml(reference(p, q))}${note}</h3>${body}</article>`;
+    const body = chosen.length > 1 ? parallelHtml(p, q) : `<p lang="${chosen[0].lang}">${passageHtml(p, chosen[0], { numbers: true, q })}${referenceHtml(p, q)}</p>`;
+    return `<article>${body}</article>`;
   }).join(""));
   $("them").hidden = shown >= passages.length;
   $("them").textContent = `Xem thêm (còn ${count(passages.length - shown)} đoạn)`;
